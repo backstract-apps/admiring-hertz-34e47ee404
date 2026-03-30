@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: admiring-hertz-34e47ee404-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-7c5b23-coll-f314e944c4924cfdbd1b57c1768ea539/ # e.g. /infallible-naveen-... admiring-hertz-34e47ee404/
+  scaleTargetRef:
+    name: admiring-hertz-34e47ee404-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: admiring-hertz-34e47ee404-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
